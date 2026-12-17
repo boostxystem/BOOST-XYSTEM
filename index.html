@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>BOOST XYSTEM — Social Growth Panel</title>
+<style>
+:root{--bg:#101827;--panel:#172338;--panel2:#202f49;--line:#30415d;--text:#f4f7fb;--muted:#a4b2c6;--green:#10b981;--blue:#2563eb;--violet:#8b5cf6;--red:#ff6577;--yellow:#f5c45e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#142b36 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.topbar{min-height:76px;padding:12px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:#0b1220ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-weight:900;letter-spacing:.5px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--blue);display:grid;place-items:center;color:white;font-size:24px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.7px}.brand b{color:#60a5fa}
+main{max-width:1120px;margin:34px auto;padding:0 20px;min-height:75vh}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px;border-top:1px solid var(--line)}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin-bottom:12px}h2{font-size:22px}h3{font-size:16px}.muted,.hint{color:var(--muted)}.green{color:var(--green)}
+.hero{padding:28px 0 24px}.hero p{color:var(--muted);max-width:650px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}.card,.sidebar,.service,.stat{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 12px 35px #0002}
+.stat strong{display:block;font-size:27px;margin-top:5px}.sidebar{height:max-content;padding:10px}.navbtn{width:100%;text-align:left;background:transparent;color:var(--muted);padding:12px;border:0;border-radius:10px;cursor:pointer}.navbtn.active,.navbtn:hover{background:#1e3a70;color:#93c5fd}
+button,.button{border:0;border-radius:10px;padding:12px 16px;background:var(--blue);color:white;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.secondary,.button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#532532;color:#ffd9de}button:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.field{margin:13px 0}.field label{display:block;color:#c6d2e0;font-size:13px;margin-bottom:6px}
+input,select,textarea{width:100%;background:#0b1524;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue)}
+.auth{max-width:460px;margin:35px auto}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#1e3a70;color:#bfdbfe;font-size:11px;font-weight:800}
+.pill.pending{background:#47391c;color:#ffda7b}.pill.rejected,.pill.cancelled{background:#48232d;color:#ff9ba8}
+.service{padding:17px}.service p{margin:5px 0;color:var(--muted);font-size:13px}.service .price{font-weight:900;color:var(--green);font-size:18px}.service button{margin-top:10px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}
+.start-step{padding:13px 0;border-top:1px solid var(--line)}.start-step p{margin:6px 0 10px;font-size:13px}.wallet-card{background:linear-gradient(135deg,#173b67,#172338 72%);border-color:#315b91}.notice{padding:13px;border-radius:10px;background:#3b321c;color:#ffe2a0;margin:12px 0}.small{font-size:12px;color:var(--muted)}.link{color:#93c5fd}.toast{position:fixed;right:18px;top:88px;z-index:10;background:#1c3041;border:1px solid var(--line);padding:12px 16px;border-radius:10px;display:none;max-width:90vw}.toast.show{display:block}
+.hidden{display:none!important}.admin-link{display:block;text-align:center;margin-top:18px;color:#8ea0b7;font-size:11px;text-decoration:underline;cursor:pointer;opacity:.7}.admin-link:hover{opacity:1;color:var(--green)}
+
+/* Responsive layout: desktop sidebar + phone-first bottom navigation */
+.mobile-nav,.mobile-more{display:none}
+@media(max-width:760px){
+  body{font-size:14px;padding-bottom:84px;background:var(--bg)}
+  .topbar{min-height:62px;padding:9px 14px;gap:8px}
+  .brand-mark{width:36px;height:36px;border-radius:11px;font-size:20px}
+  .brand{font-size:14px;gap:8px}.brand small{font-size:8px}
+  #top-actions{display:flex;align-items:center;gap:7px;min-width:0}
+  #top-actions .small{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+  #top-actions button{padding:9px 10px;font-size:12px}
+  main{width:100%;margin:0 auto;padding:0 13px 24px;min-height:80vh}
+  .layout{display:block}
+  .sidebar{display:none}
+  .hero{padding:21px 2px 16px}
+  h1{font-size:29px;line-height:1.13}
+  h2{font-size:19px}
+  .hero p{font-size:13px;line-height:1.55;margin-bottom:0}
+  .grid{grid-template-columns:1fr;gap:11px}
+  .card,.stat,.service{padding:15px;border-radius:15px}
+  .stat strong{font-size:25px}
+  .row{align-items:flex-start}
+  .row>button{flex-shrink:0}
+  button,.button{min-height:43px;padding:11px 13px;font-size:13px}
+  input,select,textarea{min-height:46px;font-size:16px}
+  .field{margin:12px 0}
+  .service h3{font-size:15px}
+  .service .price{font-size:17px}
+  .table-wrap{padding:10px;border-radius:13px}
+  table{min-width:570px}
+  td,th{padding:10px 9px;font-size:12px}
+  .auth{margin:20px auto}
+  .mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;position:fixed;z-index:20;left:0;right:0;bottom:0;padding:8px 7px max(8px,env(safe-area-inset-bottom));background:#0b1220f5;border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+  .mobile-nav button{background:transparent;border:0;color:var(--muted);border-radius:11px;min-width:0;min-height:53px;padding:5px 2px;display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:700}
+  .mobile-nav button .nav-icon{font-size:18px;line-height:1.1}
+  .mobile-nav button.active{background:#1e3a70;color:#bfdbfe}
+  .mobile-more{display:none;position:fixed;z-index:19;left:10px;right:10px;bottom:78px;background:#172338;border:1px solid var(--line);border-radius:17px;padding:10px;box-shadow:0 16px 45px #0009;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .mobile-more.open{display:grid}
+  .mobile-more .navbtn{width:100%;text-align:left;white-space:normal;background:#202f49;color:var(--text);font-size:12px;padding:12px}
+  .mobile-more .navbtn.active{background:#1e3a70;color:#bfdbfe}
+  .toast{top:72px;right:10px;left:10px;max-width:none}
+  footer{padding:18px 12px 95px}
+}
+@media(min-width:761px){.mobile-nav,.mobile-more{display:none!important}}
+
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<header class="topbar"><a class="brand" href="#" onclick="return false"><span class="brand-mark">⚡</span><span>BOOST <b>XYSTEM</b><small>SOCIAL GROWTH PANEL</small></span></a><div id="top-actions"></div></header>
+<main id="app"><div class="muted">Loading BOOST XYSTEM…</div></main>
+<footer>© <span id="year"></span> BOOST XYSTEM · Wallet and order activity is recorded securely.</footer>
+
+<!-- Firebase browser SDK. Paste your Firebase web configuration in the CONFIG section below. -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
+
+/* ===================== CONFIG — FILL THESE IN =====================
+   Firebase Console > Project settings > Your apps > Web app.
+   ADMIN_UID is your Firebase Authentication user's UID, NOT your password.
+   Never paste your Gmail password or service-account private key here.
+*/
+const firebaseConfig = {
+  apiKey: "AIzaSyCYmwrDkyw4ra2vChqP4KBT8ewvXHAiEk4",
+  authDomain: "boost-xystem-7f4d1.firebaseapp.com",
+  projectId: "boost-xystem-7f4d1",
+  storageBucket: "boost-xystem-7f4d1.firebasestorage.app",
+  messagingSenderId: "153014056852",
+  appId: "1:153014056852:web:eb9c32451010996b7dc181"
+};
+const ADMIN_UID = "VmdnRAUUr4bJljhsJZ8OJMkMFIr1";
+const MOMO_ACCOUNT_NUMBER = "9031516881"; // Change to your correct payment account
+const MOMO_ACCOUNT_NAME = "Oluwayinka Abubakar"; // Change if needed
+const MOMO_ACCOUNT_TYPE = "MoMo Account";
+/* ================================================================ */
+
+const appEl=document.getElementById("app"), topActions=document.getElementById("top-actions");
+document.getElementById("year").textContent=new Date().getFullYear();
+const money=n=>"₦"+Number(n||0).toLocaleString("en-NG");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let fb,auth,db,storage,currentUser=null,profile=null,services=[];
+const serviceList=[
+{code:"wa_members",category:"WhatsApp",name:"WhatsApp Channel Members",price:3000,min:10,max:20000,refill:"No refill"},
+{code:"wa_reactions",category:"WhatsApp",name:"WhatsApp Channel Reactions",price:5000,min:10,max:20000,refill:"No refill"},
+{code:"wa_poll_votes",category:"WhatsApp",name:"WhatsApp Channel Poll Votes",price:20000,min:10,max:100000,refill:"No refill",poll:true},
+{code:"fb_post_likes",category:"Facebook",name:"Facebook Post Likes",price:600,min:10,max:100000,refill:"30-day refill"},
+{code:"fb_followers",category:"Facebook",name:"Facebook Followers",price:500,min:10,max:1000000,refill:"No refill"},
+{code:"tt_followers",category:"TikTok",name:"TikTok Followers",price:3000,min:500,max:2000,refill:"No refill"},
+{code:"tt_likes",category:"TikTok",name:"TikTok Likes",price:1200,min:500,max:1000000,refill:"No refill"},
+{code:"tt_views",category:"TikTok",name:"TikTok Views",price:50,min:100,max:10000000,refill:"No refill"},
+{code:"ig_followers",category:"Instagram",name:"Instagram Followers",price:2000,min:100,max:10000,refill:"No refill"},
+{code:"ig_likes",category:"Instagram",name:"Instagram Likes",price:500,min:10,max:100000,refill:"No refill"},
+{code:"ig_views",category:"Instagram",name:"Instagram Reels & Video Views",price:10,min:100,max:10000000,refill:"No refill"},
+{code:"tg_members",category:"Telegram",name:"Telegram Members",price:500,min:10,max:1000000,refill:"No refill"},
+{code:"tg_reactions",category:"Telegram",name:"Telegram Reactions",price:10,min:25,max:1000000,refill:"No refill"},
+{code:"tg_views",category:"Telegram",name:"Telegram Post Views",price:20,min:10,max:10000000,refill:"No refill"}
+];
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3500)}
+function errText(e){return e?.message?.replace("Firebase: ","")||"Something went wrong."}
+function isAdmin(){return !!currentUser&&currentUser.uid===ADMIN_UID&&ADMIN_UID!=="PASTE_YOUR_ADMIN_FIREBASE_UID"}
+function needFirebase(){if(!fb)throw new Error("Add your Firebase web configuration in the CONFIG section of this HTML, then reload.");}
+async function userDoc(uid=currentUser.uid){const s=await getDoc(doc(db,"users",uid));return s.exists()?s.data():null}
+async function refreshProfile(){profile=await userDoc();if(!profile)throw new Error("Your account profile is missing. Sign out and sign up again.");}
+function authView(mode="login",adminMode=false){
+const heading=adminMode?"Administrator access":"Welcome to BOOST XYSTEM";
+appEl.innerHTML=`<section class="auth card"><div class="hero"><span class="pill">${adminMode?"PRIVATE ADMIN":"SOCIAL GROWTH PANEL"}</span><h1>${heading.replace("BOOST XYSTEM",'<span class="green">BOOST XYSTEM</span>')}</h1><p>${adminMode?"Sign in with your administrator Gmail and password.":"Sign in to manage your wallet, orders and social services."}</p></div>
+${adminMode?"":`<div class="tabs"><button class="${mode==="login"?"":"secondary"}" id="loginTab">Login</button><button class="${mode==="signup"?"":"secondary"}" id="signupTab">Sign up</button></div>`}
+<form id="authForm"><div class="field"><label>Email address</label><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>${mode==="signup"&&!adminMode?`<div class="field"><label>Referral code (optional)</label><input name="referralCode" id="signupReferral" value="${esc(new URLSearchParams(location.search).get("ref")||"")}" placeholder="Enter invite code"></div>`:""}<div class="field"><label>Password</label><input name="password" type="password" required minlength="6" autocomplete="${mode==="login"?"current-password":"new-password"}" placeholder="Your password"></div><button class="full">${adminMode?"Admin login":mode==="login"?"Login":"Create customer account"}</button></form>
+${adminMode?`<a class="admin-link" id="backCustomer">← Back to customer login</a>`:`<a class="admin-link" id="adminAccess">Administrator access</a>`}
+<p class="small" style="margin-top:14px;text-align:center">${adminMode?"Admin accounts are created in Firebase Authentication by the site owner.":"New customers can create an account. Administrator access is restricted to the configured admin UID."}</p></section>`;
+if(!adminMode){document.getElementById("loginTab").onclick=()=>authView("login");document.getElementById("signupTab").onclick=()=>authView("signup");document.getElementById("adminAccess").onclick=()=>authView("login",true)}
+else document.getElementById("backCustomer").onclick=()=>authView("login");
+document.getElementById("authForm").onsubmit=async e=>{e.preventDefault();try{needFirebase();const fd=new FormData(e.target),email=String(fd.get("email")).trim().toLowerCase(),password=String(fd.get("password"));
+if(mode==="signup"&&!adminMode){
+const inviteCode=String(fd.get("referralCode")||"").trim().toUpperCase();let referredBy=null;
+if(inviteCode){const codeSnap=await getDoc(doc(db,"referralCodes",inviteCode));if(!codeSnap.exists())throw new Error("That referral code is not valid.");referredBy=codeSnap.data().uid;if(!referredBy)throw new Error("Referral code is invalid.");}
+const cred=await createUserWithEmailAndPassword(auth,email,password),uid=cred.user.uid,ownCode="BX"+uid.toUpperCase();
+await setDoc(doc(db,"users",uid),{uid,email,role:"customer",balance:0,referralCode:ownCode,referredBy,usedReferralCode:inviteCode||null,firstDepositCredited:false,createdAt:serverTimestamp()});
+await setDoc(doc(db,"referralCodes",ownCode),{uid,createdAt:serverTimestamp()});
+if(referredBy){await setDoc(doc(db,"referrals",uid),{inviteeUid:uid,inviteeEmail:email,referrerUid:referredBy,referralCode:inviteCode,status:"awaiting_first_deposit",rewarded:false,rewardAmount:10,createdAt:serverTimestamp()});}
+}
+else {const cred=await signInWithEmailAndPassword(auth,email,password);if(adminMode&&cred.user.uid!==ADMIN_UID){await signOut(auth);throw new Error("This account is not authorized as administrator.");}if(!adminMode&&cred.user.uid===ADMIN_UID){/* admin may still view customer area if desired */}}
+}catch(ex){toast(errText(ex));}}
+}
+function header(){topActions.innerHTML=currentUser?`<span class="small">${esc(currentUser.email)}</span> <button class="secondary" id="logout">Log out</button>`:"";if(currentUser)document.getElementById("logout").onclick=()=>signOut(auth)}
+function shell(active,content){
+header();
+const customerMore=`${nav("history","◷ Wallet history",active)}${nav("redeem","✦ Redeem code",active)}${nav("referrals","♧ Invite & Earn",active)}`;
+const adminMore=isAdmin()?`${nav("admin","▣ Admin overview",active)}${nav("deposits","⇧ Deposit requests",active)}${nav("manageorders","▤ All orders",active)}${nav("customers","♙ Customers",active)}${nav("redeemadmin","✦ Redeem codes",active)}${nav("referralsadmin","♧ Referral tracking",active)}${nav("rewardhistory","◷ Reward history",active)}`:"";
+appEl.innerHTML=`<div class="layout"><aside class="sidebar">
+${nav("home","⌂ Overview",active)}${nav("services","⚡ Services",active)}${nav("funds","＋ Add funds",active)}${nav("orders","▤ My orders",active)}${nav("history","◷ Transactions",active)}${nav("redeem","✦ Redeem code",active)}${nav("referrals","♧ Invite & Earn",active)}
+${isAdmin()?`<hr style="border-color:var(--line)">${adminMore}`:""}
+</aside><section>${content}</section></div>
+<nav class="mobile-nav" aria-label="Main navigation">
+<button class="${active==="home"?"active":""}" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+<button class="${active==="services"?"active":""}" data-page="services"><span class="nav-icon">⚡</span>Services</button>
+<button class="${active==="funds"?"active":""}" data-page="funds"><span class="nav-icon">＋</span>Add funds</button>
+<button class="${active==="orders"?"active":""}" data-page="orders"><span class="nav-icon">▤</span>Orders</button>
+<button id="mobileMoreToggle" class="${["history","redeem","referrals","admin","deposits","manageorders","customers","redeemadmin","referralsadmin","rewardhistory"].includes(active)?"active":""}"><span class="nav-icon">•••</span>More</button>
+</nav>
+<div class="mobile-more" id="mobileMore">${customerMore}${adminMore}</div>`;
+appEl.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+const moreToggle=document.getElementById("mobileMoreToggle"),more=document.getElementById("mobileMore");
+if(moreToggle&&more)moreToggle.onclick=()=>more.classList.toggle("open");
+if(more)more.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{more.classList.remove("open");navigate(b.dataset.page)});
+}
+function nav(p,label,a){return `<button class="navbtn ${a===p?"active":""}" data-page="${p}">${label}</button>`}
+function bindNav(){appEl.querySelectorAll("button[data-page]").forEach(b=>b.onclick=()=>{if(b.closest("#mobileMore"))document.getElementById("mobileMore")?.classList.remove("open");navigate(b.dataset.page)})}
+function status(s){return `<span class="pill ${s==="pending"?"pending":s==="rejected"||s==="cancelled"?"rejected":""}">${esc(s)}</span>`}
+function table(head,rows){return `<div class="card table-wrap"><table><thead><tr>${head.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${head.length}" class="muted">No records yet.</td></tr>`}</tbody></table></div>`}
+async function dashboard(){
+await refreshProfile();
+const oq=query(collection(db,"orders"),where("uid","==",currentUser.uid),limit(100));
+const orders=await getDocs(oq);
+shell("home",`<div class="hero"><span class="pill">CUSTOMER HOME</span><h1>Welcome, <span class="green">${esc(currentUser.email.split("@")[0])}</span> 👋</h1><p>Your BOOST-XYSTEM account is ready. Use the quick actions below to get started.</p></div>
+<div class="stat wallet-card"><span class="muted">WALLET BALANCE</span><strong class="green">${money(profile.balance)}</strong><p class="small">Your available balance for placing orders.</p><button class="full" data-page="funds">＋ Add money to wallet</button></div>
+<div class="grid" style="margin-top:12px"><div class="stat"><span class="muted">TOTAL ORDERS</span><strong>${orders.size}</strong><button class="secondary full" style="margin-top:10px" data-page="orders">Track my orders</button></div><div class="stat"><span class="muted">ACCOUNT STATUS</span><strong class="green">Active</strong><span class="small">You can browse services and place orders.</span></div></div>
+<div class="card" style="margin-top:14px"><span class="pill">NEW HERE? START HERE</span><h2 style="margin-top:10px">How to use BOOST-XYSTEM</h2>
+<div class="start-step"><b>1. Add money</b><p class="muted">Choose a deposit amount and complete payment through Payrant. Your wallet is credited after admin verification.</p><button class="secondary full" data-page="funds">Go to Add funds</button></div>
+<div class="start-step"><b>2. Choose a service</b><p class="muted">Select a platform and service, then provide the public link and quantity.</p><button class="secondary full" data-page="services">Browse services</button></div>
+<div class="start-step"><b>3. Track your order</b><p class="muted">Check your order status anytime from My orders.</p><button class="secondary full" data-page="orders">View my orders</button></div></div>
+<div class="grid" style="margin-top:13px"><article class="card"><span class="pill">REWARDS</span><h2 style="margin-top:10px">Have a promo code?</h2><p class="muted">Submit your redeem code. Approved rewards are added to your wallet.</p><button class="full" data-page="redeem">Redeem a code</button></article><article class="card"><span class="pill">INVITE & EARN</span><h2 style="margin-top:10px">Earn ₦10 per referral</h2><p class="muted">Invite a friend. Your reward is credited after their first deposit is verified and approved.</p><button class="full" data-page="referrals">Invite a friend</button></article></div>`);
+bindNav()
+}
+function servicesPage(){const cats=[...new Set(serviceList.map(s=>s.category))];shell("services",`<div class="hero"><span class="pill">SERVICE CATALOGUE</span><h1>Choose your <span class="green">service</span></h1><p>Prices are shown per 1,000 units. Minimums and maximums apply.</p></div>${cats.map(c=>`<h2>${esc(c)}</h2><div class="grid">${serviceList.filter(s=>s.category===c).map(s=>`<article class="service"><div class="row"><span class="pill">${s.category==="WhatsApp"?"WHATSAPP SERVICE":s.category.toUpperCase()+" SERVICE"}</span><span class="small">${s.refill}</span></div><h3 style="margin-top:12px">${esc(s.name)}</h3><p>Minimum ${s.min.toLocaleString()} · Maximum ${s.max.toLocaleString()}</p><div class="price">${money(s.price)} <span class="small">/ 1,000</span></div><button class="full" data-order="${s.code}">Order service</button></article>`).join("")}</div>`).join("")}`);
+appEl.querySelectorAll("[data-order]").forEach(b=>b.onclick=()=>orderForm(b.dataset.order))}
+function orderForm(code){const s=serviceList.find(x=>x.code===code);shell("services",`<button class="secondary" id="back">← Services</button><div class="card" style="margin-top:14px;max-width:700px"><span class="pill">SERVICE ${s.code}</span><h2 style="margin-top:12px">${esc(s.name)}</h2><p class="muted">${money(s.price)} per 1,000 units · Min ${s.min.toLocaleString()} · Max ${s.max.toLocaleString()}</p><form id="orderForm"><div class="field"><label>${s.category==="WhatsApp"?"Public WhatsApp channel/group or poll link":"Public profile, post or video link"}</label><input name="targetLink" type="url" required placeholder="https://..."></div>${s.poll?`<div class="field"><label>WhatsApp poll option</label><select name="pollOption" required><option value="">Choose poll option</option>${"ABCDEFGHIJ".split("").map((x,i)=>`<option value="${x}">${x} — ${["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth"][i]} vote</option>`).join("")}</select></div>`:""}<div class="field"><label>Quantity</label><input name="quantity" id="quantity" type="number" min="${s.min}" max="${s.max}" value="${s.min}" required></div><div class="notice">Estimated order total: <b id="total">${money(Math.ceil(s.min*s.price/1000))}</b><br><span class="small">Wallet balance: ${money(profile.balance)}</span></div><button class="full">Submit order request</button><p class="small">This one-file Firebase version records the request. Wallet debit and automated fulfilment require a trusted server-side function before accepting real paid orders.</p></form></div>`);
+document.getElementById("back").onclick=servicesPage;const q=document.getElementById("quantity");q.oninput=()=>document.getElementById("total").textContent=money(Math.ceil((Number(q.value)||0)*s.price/1000));
+document.getElementById("orderForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),quantity=Number(f.get("quantity")),link=String(f.get("targetLink")).trim(),poll=String(f.get("pollOption")||"");if(!Number.isSafeInteger(quantity)||quantity<s.min||quantity>s.max)return toast("Quantity is outside the allowed range.");if(!/^https?:\/\/\S+/i.test(link))return toast("Enter a valid public link.");if(s.poll&&!/^[A-J]$/.test(poll))return toast("Choose a WhatsApp channel poll vote from A to J.");try{const total=Math.ceil(quantity*s.price/1000),orderRef=doc(collection(db,"orders"));await runTransaction(db,async tx=>{const userRef=doc(db,"users",currentUser.uid),userSnap=await tx.get(userRef);if(!userSnap.exists())throw new Error("Customer profile not found.");const balance=Number(userSnap.data().balance||0);if(balance<total)throw new Error("Insufficient wallet balance. Please add funds first.");tx.update(userRef,{balance:balance-total,lastOrderId:orderRef.id,updatedAt:serverTimestamp()});tx.set(orderRef,{uid:currentUser.uid,email:currentUser.email,serviceCode:s.code,serviceName:s.name,targetLink:link,quantity,pollOption:s.poll?poll:null,pollPosition:s.poll?["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth"][poll.charCodeAt(0)-65]+" vote":null,total,status:"pending",createdAt:serverTimestamp()})});toast("Order request submitted and wallet debited.");navigate("orders")}catch(ex){toast(errText(ex))}}
+}
+async function fundsPage(){
+const paymentLinks=[
+{amount:100,url:"https://app.payrant.com/pay/pl_hJ0WCHYefxF0_1797353154"},
+{amount:200,url:"https://app.payrant.com/pay/pl_LT0qTJeAW2O6_1797352963"},
+{amount:300,url:"https://app.payrant.com/pay/pl_DjPjp34aPdTr_1797521542"},
+{amount:500,url:"https://app.payrant.com/pay/pl_DRHJLAVAiGe6_1797513927"},
+{amount:1000,url:"https://app.payrant.com/pay/pl_CUorA4iz1G4u_1797514240"},
+{amount:2000,url:"https://app.payrant.com/pay/pl_XaGaNEqMHcle_1797521125"},
+{amount:3000,url:"https://app.payrant.com/pay/pl_5FX3VH3NQOm7_1797521270"}
+];
+shell("funds",`<div class="hero"><span class="pill">BOOST-XYSTEM WALLET</span><h1>Add <span class="green">funds</span></h1><p>Choose a deposit amount. You'll be redirected to Payrant to complete your payment.</p></div>
+<div class="card" style="max-width:760px"><h2>Choose an amount</h2><div class="grid">
+${paymentLinks.map(p=>`<article class="service"><h2 class="green">${money(p.amount)}</h2><p>Pay securely through Payrant checkout.</p><button class="full" data-pay-amount="${p.amount}">Continue to payment</button></article>`).join("")}
+</div><div class="notice" style="margin-top:18px">Your wallet is not credited automatically. The administrator will verify the payment in Payrant before approving your deposit.</div></div>`);
+appEl.querySelectorAll("[data-pay-amount]").forEach(b=>b.onclick=async()=>{
+const amount=Number(b.dataset.payAmount),payment=paymentLinks.find(p=>p.amount===amount);
+if(!payment)return toast("Payment option not found.");
+b.disabled=true;b.textContent="Opening Payrant…";
+try{
+await addDoc(collection(db,"deposits"),{uid:currentUser.uid,email:currentUser.email,amount,paymentProvider:"Payrant",paymentLink:payment.url,status:"pending",createdAt:serverTimestamp()});
+window.location.href=payment.url;
+}catch(ex){b.disabled=false;b.textContent="Continue to payment";toast(errText(ex))}
+});
+}
+async function ordersPage(){const snap=await getDocs(query(collection(db,"orders"),where("uid","==",currentUser.uid),limit(100)));const rows=snap.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));shell("orders",`<div class="hero"><h1>My <span class="green">orders</span></h1><p>Track your submitted service orders.</p></div>${table(["Order","Service","Quantity","Total","Poll option","Status"],rows.map(o=>[esc(o.id.slice(0,8)),esc(o.serviceName),Number(o.quantity).toLocaleString(),money(o.total),o.pollOption?(o.pollOption+" — "+(o.pollPosition||"Vote")):"—",status(o.status)]))}`)}
+async function historyPage(){const [tx,dep]=await Promise.all([getDocs(query(collection(db,"transactions"),where("uid","==",currentUser.uid),limit(100))),getDocs(query(collection(db,"deposits"),where("uid","==",currentUser.uid),limit(100)))]);const tr=tx.docs.map(x=>x.data()),dr=dep.docs.map(x=>x.data());shell("history",`<div class="hero"><h1>Wallet <span class="green">transactions</span></h1><p>Your deposits, purchases and adjustments.</p></div>${table(["Date","Type","Amount","Details"],tr.map(x=>[x.createdAt?.toDate?.().toLocaleString()||"—",esc(x.type),money(x.amount),esc(x.note)]))}<h2 style="margin-top:24px">Deposit requests</h2>${table(["Amount","Status","Date"],dr.map(x=>[money(x.amount),status(x.status),x.createdAt?.toDate?.().toLocaleString()||"—"]))}`)}
+async function redeemPage(){
+const code="BX"+currentUser.uid.toUpperCase();const snap=await getDocs(query(collection(db,"redemptionRequests"),where("uid","==",currentUser.uid),limit(100)));const rows=snap.docs.map(x=>({id:x.id,...x.data()}));
+shell("redeem",`<div class="hero"><span class="pill">CUSTOMER REWARDS</span><h1>Redeem a <span class="green">code</span></h1><p>Submit your promo code. Your wallet reward is added only after admin approval.</p></div><div class="card" style="max-width:620px"><form id="redeemForm"><div class="field"><label>Redeem code</label><input name="code" required maxlength="40" placeholder="Enter your code"></div><button class="full">Submit code for approval</button></form><p class="small">Each customer can submit each code once. Pending requests are reviewed by the BOOST-XYSTEM admin.</p></div><h2 style="margin-top:22px">My redemption requests</h2>${table(["Code","Status","Reward","Submitted"],rows.map(x=>[esc(x.code),status(x.status),x.rewardAmount==null?"Pending review":money(x.rewardAmount),x.createdAt?.toDate?.().toLocaleString()||"—"]))}`);
+document.getElementById("redeemForm").onsubmit=async e=>{e.preventDefault();const code=String(new FormData(e.target).get("code")).trim().toUpperCase();if(!/^[A-Z0-9_-]{3,40}$/.test(code))return toast("Enter a valid code.");const id=code+"_"+currentUser.uid;try{await setDoc(doc(db,"redemptionRequests",id),{uid:currentUser.uid,email:currentUser.email,code,status:"pending",createdAt:serverTimestamp()});toast("Code submitted. Waiting for admin approval.");redeemPage()}catch(ex){toast(ex.code==="already-exists"?"You have already submitted this code.":errText(ex))}}
+}
+async function referralsPage(){
+const code="BX"+currentUser.uid.toUpperCase(),url=location.origin+location.pathname+"?ref="+encodeURIComponent(code);const snap=await getDocs(query(collection(db,"referrals"),where("referrerUid","==",currentUser.uid),limit(300)));const rows=snap.docs.map(x=>x.data());
+shell("referrals",`<div class="hero"><span class="pill">INVITE & EARN</span><h1>Grow with <span class="green">BOOST-XYSTEM</span></h1><p>Invite friends. Earn ₦10 after each friend's first deposit is verified and approved by the admin.</p></div><div class="card" style="max-width:760px"><h2>Your referral code</h2><div class="row"><strong style="font-size:20px;letter-spacing:1px">${code}</strong><button id="copyRefCode">Copy code</button></div><div class="field"><label>Your invite link</label><input id="refLink" readonly value="${esc(url)}"></div><button id="copyRefLink" class="secondary">Copy invite link</button><div class="notice">Referral reward: ₦10 per invited customer. The customer must sign up using your link/code and complete their first deposit, which must be verified and approved by the admin. No self-referrals or duplicate rewards.</div></div><div class="grid" style="margin-top:16px"><div class="stat">Total referrals<strong>${rows.length}</strong></div><div class="stat">Successful rewards<strong>${rows.filter(x=>x.rewarded).length}</strong></div><div class="stat">Rewards earned<strong class="green">${money(rows.filter(x=>x.rewarded).reduce((a,x)=>a+Number(x.rewardAmount||10),0))}</strong></div></div><h2 style="margin-top:22px">Your referrals</h2>${table(["Customer","Deposit status","Reward"],rows.map(x=>[esc(x.inviteeEmail||x.inviteeUid),status(x.status||"awaiting_first_deposit"),x.rewarded?money(x.rewardAmount||10):"Not yet earned"]))}`);
+document.getElementById("copyRefCode").onclick=()=>{navigator.clipboard?.writeText(code).then(()=>toast("Referral code copied."),()=>toast("Copy failed. Select the code manually."))};document.getElementById("copyRefLink").onclick=()=>{navigator.clipboard?.writeText(url).then(()=>toast("Invite link copied."),()=>toast("Copy failed. Select the link manually."))}
+}
+async function redeemAdminPage(){if(!isAdmin())throw new Error("Admin access only.");const [cs,rs]=await Promise.all([getDocs(query(collection(db,"redeemCodes"),limit(500))),getDocs(query(collection(db,"redemptionRequests"),limit(500)))]);const codes=cs.docs.map(x=>({id:x.id,...x.data()})),reqs=rs.docs.map(x=>({id:x.id,...x.data()}));
+shell("redeemadmin",`<div class="hero"><span class="pill">ADMIN TOOLS</span><h1>Redeem <span class="green">codes</span></h1><p>Create rewards, set usage limits and expiry, then review customer claims.</p></div><div class="card" style="max-width:760px"><h2>Create a redeem code</h2><form id="createCode"><div class="field"><label>Code</label><input name="code" required maxlength="40" placeholder="e.g. WELCOME50"></div><div class="grid"><div class="field"><label>Reward amount (₦)</label><input name="reward" type="number" min="1" step="1" required></div><div class="field"><label>Maximum uses</label><input name="maxUses" type="number" min="1" step="1" required></div><div class="field"><label>Expiry date (optional)</label><input name="expiry" type="date"></div></div><label><input name="active" type="checkbox" checked style="width:auto"> Active</label><button class="full" style="margin-top:14px">Create code</button></form></div><h2 style="margin-top:22px">Existing codes</h2>${table(["Code","Reward","Uses","Expiry","Status"],codes.map(c=>[esc(c.id),money(c.rewardAmount),`${c.uses||0}/${c.maxUses}`,c.expiresAt?.toDate?.().toLocaleDateString()||"No expiry",c.active?"Active":"Inactive"]))}<h2 style="margin-top:22px">Customer code submissions</h2>${table(["Customer","Code","Status","Action"],reqs.map(x=>[esc(x.email||x.uid),esc(x.code),status(x.status),x.status==="pending"?`<button data-red-approve="${esc(x.id)}">Approve</button> <button class="danger" data-red-reject="${esc(x.id)}">Reject</button>`:"—"]))}`);
+document.getElementById("createCode").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),code=String(f.get("code")).trim().toUpperCase(),reward=Number(f.get("reward")),maxUses=Number(f.get("maxUses")),expiry=String(f.get("expiry")||"");if(!/^[A-Z0-9_-]{3,40}$/.test(code)||!Number.isSafeInteger(reward)||reward<1||!Number.isSafeInteger(maxUses)||maxUses<1)return toast("Check the code, reward and use limit.");try{const data={rewardAmount:reward,maxUses,uses:0,active:f.get("active")==="on",createdAt:serverTimestamp(),createdBy:currentUser.uid};if(expiry)data.expiresAt=new Date(expiry+"T23:59:59");await runTransaction(db,async tx=>{const ref=doc(db,"redeemCodes",code),old=await tx.get(ref);if(old.exists())throw new Error("That redeem code already exists.");tx.set(ref,data)});toast("Redeem code created.");redeemAdminPage()}catch(ex){toast(errText(ex))}};
+appEl.querySelectorAll("[data-red-approve]").forEach(b=>b.onclick=()=>reviewRedemption(b.dataset.redApprove,true));appEl.querySelectorAll("[data-red-reject]").forEach(b=>b.onclick=()=>reviewRedemption(b.dataset.redReject,false));
+}
+async function reviewRedemption(id,approve){if(!isAdmin())return;try{await runTransaction(db,async tx=>{const rr=doc(db,"redemptionRequests",id),rs=await tx.get(rr);if(!rs.exists()||rs.data().status!=="pending")throw new Error("This request has already been reviewed.");const r=rs.data();if(!approve){tx.update(rr,{status:"rejected",reviewedAt:serverTimestamp(),reviewedBy:currentUser.uid});return}const cr=doc(db,"redeemCodes",r.code),ur=doc(db,"users",r.uid),[cs,us]=await Promise.all([tx.get(cr),tx.get(ur)]);if(!cs.exists()||!us.exists())throw new Error("Code or customer not found.");const c=cs.data(),now=Date.now();if(!c.active||Number(c.uses||0)>=Number(c.maxUses)|| (c.expiresAt&&c.expiresAt.toMillis()<now))throw new Error("This code is inactive, expired or fully used.");const reward=Number(c.rewardAmount);if(!Number.isSafeInteger(reward)||reward<1)throw new Error("Invalid reward amount.");tx.update(cr,{uses:Number(c.uses||0)+1});tx.update(ur,{balance:Number(us.data().balance||0)+reward});tx.update(rr,{status:"approved",rewardAmount:reward,reviewedAt:serverTimestamp(),reviewedBy:currentUser.uid});const tr=doc(collection(db,"transactions"));tx.set(tr,{uid:r.uid,type:"redeem_reward",amount:reward,note:`Redeem code ${r.code} approved`,createdAt:serverTimestamp()})});toast(approve?"Redeem reward approved and credited.":"Redemption rejected.");redeemAdminPage()}catch(ex){toast(errText(ex))}}
+async function referralsAdminPage(){if(!isAdmin())throw new Error("Admin access only.");const snap=await getDocs(query(collection(db,"referrals"),limit(500)));const rows=snap.docs.map(x=>({id:x.id,...x.data()}));shell("referralsadmin",`<div class="hero"><span class="pill">ADMIN TOOLS</span><h1>Referral <span class="green">tracking</span></h1><p>Referral bonuses are paid only after the referred customer's first verified deposit is approved.</p></div>${table(["Invited customer","Referrer UID","Status","Reward"],rows.map(x=>[esc(x.inviteeEmail||x.inviteeUid),esc(x.referrerUid),status(x.status),x.rewarded?money(x.rewardAmount||10):"₦10 pending"]))}`)}
+async function rewardHistoryPage(){if(!isAdmin())throw new Error("Admin access only.");const snap=await getDocs(query(collection(db,"transactions"),limit(500)));const rows=snap.docs.map(x=>({id:x.id,...x.data()})).filter(x=>["redeem_reward","referral_reward"].includes(x.type)).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));shell("rewardhistory",`<div class="hero"><h1>Reward <span class="green">history</span></h1><p>Approved redeem-code and referral reward credits.</p></div>${table(["Customer UID","Type","Amount","Details","Date"],rows.map(x=>[esc(x.uid),esc(x.type),money(x.amount),esc(x.note),x.createdAt?.toDate?.().toLocaleString()||"—"]))}`)}
+async function adminPage(){if(!isAdmin())throw new Error("Admin access only.");const [us,os,ds]=await Promise.all([getDocs(query(collection(db,"users"),limit(500))),getDocs(query(collection(db,"orders"),limit(500))),getDocs(query(collection(db,"deposits"),limit(500)))]);const deposits=ds.docs.map(x=>x.data());shell("admin",`<div class="hero"><span class="pill">PRIVATE ADMIN</span><h1>Admin <span class="green">overview</span></h1><p>Manage deposits, customer wallets and order fulfilment.</p></div><div class="grid"><div class="stat">Customers<strong>${us.size}</strong></div><div class="stat">All orders<strong>${os.size}</strong></div><div class="stat">Pending deposits<strong>${deposits.filter(x=>x.status==="pending").length}</strong></div><div class="stat">Awaiting verification<strong>${money(deposits.filter(x=>x.status==="pending").reduce((a,x)=>a+x.amount,0))}</strong></div></div>`)}
+async function depositsPage(){if(!isAdmin())throw new Error("Admin access only.");const ds=await getDocs(query(collection(db,"deposits"),limit(500)));const arr=ds.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));shell("deposits",`<div class="hero"><h1>Deposit <span class="green">requests</span></h1><p>For Payrant deposits, verify the completed payment in your Payrant dashboard before approving. Never approve based only on a customer returning to this website.</p></div><div class="grid">${arr.map(d=>`<article class="card"><div class="row"><b>Deposit ${esc(d.id.slice(0,8))}</b>${status(d.status)}</div><h2 class="green">${money(d.amount)}</h2><p>${esc(d.email)}</p><p class="small">Sender: ${esc(d.senderName||"Not supplied")}<br>Reference: ${esc(d.reference||"Not supplied")}</p>${d.paymentProvider==="Payrant"&&d.paymentLink?`<a class="link" href="${esc(d.paymentLink)}" target="_blank" rel="noopener">Open Payrant payment link</a><p class="small">Verify the completed payment in your Payrant dashboard before approving.</p>`:d.receiptUrl?`<a class="link" href="${esc(d.receiptUrl)}" target="_blank" rel="noopener">View receipt</a>`:`<p class="small">No receipt attached.</p>`}${d.status==="pending"?`<div class="row" style="margin-top:10px"><button data-approve="${esc(d.id)}">Approve & credit</button><button class="danger" data-reject="${esc(d.id)}">Reject</button></div>`:""}</article>`).join("")||`<div class="card muted">No deposit requests yet.</div>`}</div>`);
+appEl.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{if(!confirm("Have you independently verified that this payment arrived? Approve and credit the wallet?"))return;try{await runTransaction(db,async tx=>{const dr=doc(db,"deposits",b.dataset.approve),ds=await tx.get(dr);if(!ds.exists()||ds.data().status!=="pending")throw new Error("This request was already reviewed.");const d=ds.data(),ur=doc(db,"users",d.uid),us=await tx.get(ur);if(!us.exists())throw new Error("Customer profile not found.");const userData=us.data();let referralSnap=null,referrerSnap=null,referrerRef=null;const firstDeposit=!userData.firstDepositCredited;if(firstDeposit&&userData.referredBy){referrerRef=doc(db,"users",userData.referredBy);[referralSnap,referrerSnap]=await Promise.all([tx.get(doc(db,"referrals",d.uid)),tx.get(referrerRef)]);}tx.update(dr,{status:"approved",reviewedAt:serverTimestamp()});tx.update(ur,{balance:Number(userData.balance||0)+Number(d.amount),firstDepositCredited:true});const tr=doc(collection(db,"transactions"));tx.set(tr,{uid:d.uid,type:"deposit",amount:d.amount,note:`Deposit ${b.dataset.approve} approved`,createdAt:serverTimestamp()});if(firstDeposit&&referralSnap?.exists()&&!referralSnap.data().rewarded&&referrerSnap?.exists()){tx.update(referrerRef,{balance:Number(referrerSnap.data().balance||0)+10});tx.update(doc(db,"referrals",d.uid),{status:"rewarded",rewarded:true,rewardAmount:10,rewardedAt:serverTimestamp(),firstDepositId:b.dataset.approve});const rewardTx=doc(collection(db,"transactions"));tx.set(rewardTx,{uid:userData.referredBy,type:"referral_reward",amount:10,note:`Referral reward for ${d.email||d.uid}`,createdAt:serverTimestamp()})}});toast("Deposit approved and wallet credited.");depositsPage()}catch(ex){toast(errText(ex))}});
+appEl.querySelectorAll("[data-reject]").forEach(b=>b.onclick=async()=>{if(!confirm("Reject this deposit request?"))return;try{await updateDoc(doc(db,"deposits",b.dataset.reject),{status:"rejected",reviewedAt:serverTimestamp()});toast("Deposit rejected.");depositsPage()}catch(ex){toast(errText(ex))}})
+}
+async function manageOrders(){if(!isAdmin())throw new Error("Admin access only.");const os=await getDocs(query(collection(db,"orders"),limit(500)));const arr=os.docs.map(x=>({id:x.id,...x.data()}));shell("manageorders",`<div class="hero"><h1>All <span class="green">orders</span></h1><p>Review customer requests and update fulfilment status.</p></div><div class="card table-wrap"><table><thead><tr><th>Customer</th><th>Service</th><th>Quantity</th><th>Total</th><th>Target</th><th>Status</th><th>Update</th></tr></thead><tbody>${arr.map(o=>`<tr><td>${esc(o.email)}</td><td>${esc(o.serviceName)}</td><td>${Number(o.quantity).toLocaleString()} ${o.pollOption?"/ "+esc(o.pollOption)+" — "+esc(o.pollPosition||"Vote"):""}</td><td>${money(o.total)}</td><td><a class="link" href="${esc(o.targetLink)}" target="_blank" rel="noopener">Open</a></td><td>${status(o.status)}</td><td><select data-status="${esc(o.id)}">${["pending","processing","completed","partial","cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select><button class="secondary" data-save="${esc(o.id)}" style="margin-top:5px">Save</button></td></tr>`).join("")}</tbody></table></div>`);
+appEl.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"orders",b.dataset.save),{status:appEl.querySelector(`[data-status="${b.dataset.save}"]`).value});toast("Order status updated.");manageOrders()}catch(ex){toast(errText(ex))}})
+}
+async function customersPage(){if(!isAdmin())throw new Error("Admin access only.");const us=await getDocs(query(collection(db,"users"),limit(500)));const arr=us.docs.map(x=>({id:x.id,...x.data()})).filter(u=>u.role!=="admin");shell("customers",`<div class="hero"><h1>Customer <span class="green">accounts</span></h1><p>Review wallet balances and make documented adjustments.</p></div><div class="grid">${arr.map(u=>`<article class="card"><b>${esc(u.email)}</b><h2 class="green">${money(u.balance)}</h2><form data-adjust="${esc(u.id)}"><div class="field"><label>Credit (+) or debit (-), ₦</label><input name="amount" type="number" step="1" required placeholder="e.g. 500 or -200"></div><div class="field"><label>Reason</label><input name="note" required placeholder="Reason for adjustment"></div><button class="full">Apply adjustment</button></form></article>`).join("")||`<div class="card muted">No customers yet.</div>`}</div>`);
+appEl.querySelectorAll("[data-adjust]").forEach(f=>f.onsubmit=async e=>{e.preventDefault();if(!confirm("Apply this wallet adjustment?"))return;const fd=new FormData(f),amount=Number(fd.get("amount")),note=String(fd.get("note"));try{await runTransaction(db,async tx=>{const ur=doc(db,"users",f.dataset.adjust),us=await tx.get(ur);if(!us.exists())throw new Error("Customer not found.");const balance=Number(us.data().balance||0);if(!Number.isSafeInteger(amount)||amount===0||balance+amount<0)throw new Error("Invalid adjustment.");tx.update(ur,{balance:balance+amount});const tr=doc(collection(db,"transactions"));tx.set(tr,{uid:f.dataset.adjust,type:amount>0?"admin_credit":"admin_debit",amount,note,createdAt:serverTimestamp()})});toast("Wallet adjusted and logged.");customersPage()}catch(ex){toast(errText(ex))}})
+}
+async function navigate(p){try{if(p==="home")return dashboard();if(p==="services")return servicesPage();if(p==="funds")return fundsPage();if(p==="orders")return ordersPage();if(p==="history")return historyPage();if(p==="redeem")return redeemPage();if(p==="referrals")return referralsPage();if(p==="redeemadmin")return redeemAdminPage();if(p==="referralsadmin")return referralsAdminPage();if(p==="rewardhistory")return rewardHistoryPage();if(p==="admin")return adminPage();if(p==="deposits")return depositsPage();if(p==="manageorders")return manageOrders();if(p==="customers")return customersPage()}catch(ex){toast(errText(ex));if(ex.code==="permission-denied")toast("Firebase security rules blocked this action. Check the setup instructions.")}}
+function configReady(){return firebaseConfig.apiKey!=="PASTE_API_KEY"&&firebaseConfig.projectId!=="PASTE_PROJECT_ID"}
+if(configReady()){try{fb=initializeApp(firebaseConfig);auth=getAuth(fb);db=getFirestore(fb);storage=getStorage(fb);onAuthStateChanged(auth,async u=>{currentUser=u;if(!u){profile=null;authView();header();return}try{let p=await userDoc(u.uid);if(!p){await setDoc(doc(db,"users",u.uid),{uid:u.uid,email:u.email,role:"customer",balance:0,createdAt:serverTimestamp()});}await refreshProfile();const ownCode="BX"+u.uid.toUpperCase();const codeRef=doc(db,"referralCodes",ownCode);if(!(await getDoc(codeRef)).exists())await setDoc(codeRef,{uid:u.uid,createdAt:serverTimestamp()});await dashboard()}catch(ex){toast(errText(ex));await signOut(auth);authView()}})}catch(ex){toast(errText(ex));authView()}}else{authView();toast("Setup needed: add your Firebase web configuration inside this HTML.")}
+</script>
+</body>
+</html>
